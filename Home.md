@@ -28,7 +28,7 @@ The Gol><> engine is a cycling box, so the pointer swims back in front after it 
 
 4. (Repeat) Start of loop: `[... n]`, `:` copy top value, `&` takes GLOBAL, `+` adds them so now we have: `[... n n+&]`, `:&` copy it and store the copy to GLOBAL. `m` Insert -1, `g` gets a value in our codebox, but since we have a -1 which is outside the range of our code we can be sure that no values exist by default and we're using it as our infinitely sized array to look at what the command at `(n+&, -1)` is. Obviously this is 0 (for blank) at first. `q&h` where `q` skips the next two commands unless the top value is true.
 
-Our stack is now `[... n]` again after `q` consumed the condition check and the remaining code is `}1&:&mpt`. `}` rotate the stack around so we can look at the next value next time, our stack is now `[n1 nlast ... n3 n2]`. `1&:&m` Puts in 1, GLOBAL and -1 into the top of the stack, `p` consumes them and puts 1 in `(GLOBAL, -1)` so the next time we look at this we will get 1 (instead of blank). `t` Jump back to teleporter
+Our stack is now `[... n]` again after `q` consumed the condition check and the remaining code is `}1&:&mpt`. `}` rotate the stack around so we can look at the next value next time, our stack is now `[n1 nlast ... n3 n2]`. `1&:&m` Puts in 1, GLOBAL and -1 into the top of the stack, `p` consumes them and puts 1 in `(GLOBAL, -1)` so the next time we look at this we will get 1 (instead of blank). `t` Jump back to teleporter. Eventually we will look up a position of the codebox that is set at `(n+&, -1)`, which executes `&h` - take and print GLOBAL, then halt
 
 
 [a]:https://github.com/Sp3000/Golfish/blob/master/src/doc.txt
