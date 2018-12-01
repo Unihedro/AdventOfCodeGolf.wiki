@@ -10,8 +10,10 @@ Day 1-A: 4 bytes in [Gol><>][a] [Try it online!](https://tio.run/##VVdJjiQ3ELvXV
 
 I: Read number  
 E: Skip if not End-Of-File  
-h: Print number and halt
+h: Print number and halt  
 +: Add top two numbers on stack
+
+The Gol><> engine is a cycling box, so the pointer swims back in front after it goes out of bounds.
 
 Day 1-B: 31 bytes in [Gol><>][a] [Try it online!](https://tio.run/##S8/PScsszvj/P6aoLsRKTdtKLTe9UC2j1lANyCoo4YoxDPd0NahR@/9f25wLiHSNuHSBpAkA "Gol><> – Try It Online")
 
